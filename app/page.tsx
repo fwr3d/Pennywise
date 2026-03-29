@@ -192,25 +192,17 @@ export default function HomePage() {
   return (
     <main className="page-shell">
       <section className="hero">
-        <div>
-          <p className="eyebrow">Vercel-ready personal finance dashboard</p>
+        <div className="hero-copy-block">
+          <p className="eyebrow">Personal finance tracker</p>
           <h1>Penny-Wise</h1>
           <p className="hero-copy">
-            A TypeScript version of your C++ money manager with transactions,
-            budgets, summaries, search, and monthly reporting.
-          </p>
-        </div>
-        <div className="hero-card">
-          <span>Storage</span>
-          <strong>Browser local storage</strong>
-          <p>
-            Your data stays in the browser, which works reliably on Vercel where
-            server files are not persistent.
+            Track spending, set category budgets, and review the month at a
+            glance.
           </p>
         </div>
       </section>
 
-      <section className="stats-grid">
+      <section className="stats-grid compact-stats">
         <StatCard label="Total Income" value={formatCurrency(dashboardSummary.totalIncome)} />
         <StatCard
           label="Total Expenses"
@@ -225,10 +217,7 @@ export default function HomePage() {
 
       <section className="content-grid">
         <div className="stack">
-          <Panel
-            title="Add Transaction"
-            description="Record income or expenses with notes and categories."
-          >
+          <Panel title="New Transaction" description="Income and expense entries.">
             <form className="form-grid" onSubmit={handleTransactionSubmit}>
               <label>
                 Description
@@ -240,7 +229,7 @@ export default function HomePage() {
                       description: event.target.value,
                     }))
                   }
-                  placeholder="Paycheck, groceries, gas..."
+                  placeholder="Groceries"
                   required
                 />
               </label>
@@ -270,7 +259,7 @@ export default function HomePage() {
                       category: event.target.value,
                     }))
                   }
-                  placeholder="Food, Salary, Travel..."
+                  placeholder="Food"
                   required
                 />
               </label>
@@ -304,15 +293,12 @@ export default function HomePage() {
                 />
               </label>
               <button className="primary-button" type="submit">
-                Save transaction
+                Add transaction
               </button>
             </form>
           </Panel>
 
-          <Panel
-            title="Transactions"
-            description="Search, filter by category, and delete entries."
-          >
+          <Panel title="Transactions" description="Search, filter, and review activity.">
             <div className="toolbar">
               <input
                 value={searchTerm}
@@ -348,7 +334,7 @@ export default function HomePage() {
                   {visibleTransactions.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="empty-state">
-                        No transactions match the current filters.
+                        No matching transactions.
                       </td>
                     </tr>
                   ) : (
@@ -391,10 +377,7 @@ export default function HomePage() {
         </div>
 
         <div className="stack">
-          <Panel
-            title="Add Budget"
-            description="Set a weekly, monthly, or yearly cap for a category."
-          >
+          <Panel title="New Budget" description="Spending limits by category.">
             <form className="form-grid" onSubmit={handleBudgetSubmit}>
               <label>
                 Category
@@ -406,7 +389,7 @@ export default function HomePage() {
                       category: event.target.value,
                     }))
                   }
-                  placeholder="Food, Entertainment, Utilities..."
+                  placeholder="Entertainment"
                   required
                 />
               </label>
@@ -457,18 +440,15 @@ export default function HomePage() {
                 />
               </label>
               <button className="primary-button" type="submit">
-                Save budget
+                Add budget
               </button>
             </form>
           </Panel>
 
-          <Panel
-            title="Budget Status"
-            description="Spending progress updates based on matching expense transactions."
-          >
+          <Panel title="Budgets" description="Progress against active limits.">
             <div className="budget-list">
               {budgetSnapshots.length === 0 ? (
-                <p className="empty-copy">No budgets saved yet.</p>
+                <p className="empty-copy">No budgets yet.</p>
               ) : (
                 budgetSnapshots.map((budget) => (
                   <article className="budget-card" key={budget.id}>
@@ -505,10 +485,7 @@ export default function HomePage() {
             </div>
           </Panel>
 
-          <Panel
-            title="Monthly Report"
-            description="Break down the current month by income, expenses, and top categories."
-          >
+          <Panel title="This Month" description="Income, expenses, and top categories.">
             <div className="report-summary">
               <div>
                 <span>Month</span>
@@ -530,7 +507,7 @@ export default function HomePage() {
 
             <div className="category-breakdown">
               {monthlyReport.topExpenseCategories.length === 0 ? (
-                <p className="empty-copy">No expense activity recorded for this month.</p>
+                <p className="empty-copy">No expense activity this month.</p>
               ) : (
                 monthlyReport.topExpenseCategories.map((entry) => (
                   <div className="category-row" key={entry.category}>
